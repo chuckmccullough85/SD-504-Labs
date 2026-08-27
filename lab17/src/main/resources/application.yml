@@ -1,0 +1,63 @@
+# Configuration for the storefront API.
+#
+# Everything Spring Boot needs to differ from its defaults lives here. What is NOT
+# here matters just as much: no port, no servlet mapping, no datasource URL for the
+# lab database, no Jackson setup. Those are auto-configured, and Lesson 2 reads the
+# auto-configuration report to see exactly which decisions Boot made unasked.
+
+spring:
+  application:
+    name: storefront-api
+
+  # H2 in memory. Auto-configuration finds the driver on the classpath and builds a
+  # DataSource from it, so this block only exists to give the database a stable name.
+  datasource:
+    url: jdbc:h2:mem:storefront;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    # data.sql must run AFTER Hibernate creates the tables. Without this it runs
+    # first, against an empty schema, and every insert fails.
+    defer-datasource-initialization: true
+    open-in-view: false
+
+  sql:
+    init:
+      mode: always
+
+  # SOAP endpoint path (Lesson 16). Spring WS defaults to /services; /ws is the
+  # conventional choice and keeps the URL short enough to type in a lab.
+  webservices:
+    path: /ws
+
+# Typed configuration, bound to StoreProperties (Lesson 2).
+store:
+  name: Skill Developers Store
+  currency: USD
+  default-page-size: 20
+
+# Actuator (Lesson 19). health and info are exposed by default; the rest are not,
+# and that default is correct - metrics and env are operational data, not public API.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,loggers
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Storefront API
+    course: SD-504-WS
+
+logging:
+  level:
+    com.skilldev.storefront: INFO

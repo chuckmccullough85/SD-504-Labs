@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The SOAP contract for the product catalog.
+
+    This file is the contract, and it is written BEFORE any Java. That ordering is
+    the whole of contract-first design: the schema is what two organisations agree
+    on, and the Java classes are a detail of one implementation of it. Reverse the
+    order - annotate a class and let the tooling emit a schema - and the contract
+    silently changes every time somebody renames a field.
+
+    Every element here is namespace-qualified under the targetNamespace, which is
+    what elementFormDefault="qualified" means. Leave it out and only the top-level
+    elements carry the namespace while the children do not, producing a message
+    that looks correct and fails validation at the far end.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://ws.storefront.skilldev.com/"
+           targetNamespace="http://ws.storefront.skilldev.com/"
+           elementFormDefault="qualified">
+
+    <!-- ============================ types ============================ -->
+
+    <!--
+        A SKU is constrained in the SCHEMA, not only in Java. A consumer
+        generating a client from this file inherits the rule for free, and an
+        invalid SKU is rejected by the parser before any of our code runs.
+        This is the single biggest thing XSD gives you that JSON Schema-less
+        REST does not.
+    -->
+    <xs:simpleType name="Sku">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="SD-[0-9]{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="Product">
+        <xs:sequence>
+            <xs:element name="sku" type="tns:Sku"/>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+            <!-- decimal, never float: money must not be binary floating point. -->
+            <xs:element name="price" type="xs:decimal"/>
+            <xs:element name="inStock" type="xs:boolean"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ======================= request / response ======================= -->
+
+    <xs:element name="getProductRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="sku" type="tns:Sku"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getProductResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="product" type="tns:Product"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="listProductsRequest">
+        <xs:complexType>
+            <xs:sequence/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="listProductsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="product" type="tns:Product"
+                            minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Spring Boot's parent POM supplies the dependency management for every
+        Spring and third-party library used in this course. Pinning ONE version
+        here is what stops twenty lessons from drifting into twenty different
+        Jackson versions.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.skilldev.storefront</groupId>
+    <artifactId>storefront-api</artifactId>
+    <version>1.0</version>
+    <packaging>jar</packaging>
+
+    <name>Storefront API (SD-504-WS Lab)</name>
+    <description>
+        Lab project for Skill Developers course SD-504-WS,
+        Programming Java REST and SOAP Web Services with Spring Boot.
+        One project grows across all 20 lessons, from an empty service to a
+        secured, tested, observable, containerised API with SOAP interop.
+    </description>
+
+    <properties>
+        <!--
+            Source level 25, runtime 25.
+
+            The client named OpenJDK 17, 21 and 25; Skill Developers selected 25
+            as the single target so the course teaches the current LTS language
+            level rather than the floor. Students must be on a JDK 25 image -
+            17 and 21 will NOT build this project. Lesson 18 enables virtual
+            threads, which are a runtime capability rather than a language one,
+            but compiling at 25 also makes records, sealed types and pattern
+            matching for switch available to lab code.
+        -->
+        <java.version>25</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <springdoc.version>3.1.0</springdoc.version>
+    </properties>
+
+    <dependencies>
+
+        <!-- ============================================================
+             WEB - Lessons 4-7, 9-11
+             Spring Web MVC, Jackson, and an embedded Tomcat. This one
+             starter is the whole reason Lesson 1 can serve HTTP without an
+             application server being installed anywhere.
+             ============================================================ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- XML as a second representation alongside JSON (Lesson 6). -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-xml</artifactId>
+        </dependency>
+
+        <!-- ============================================================
+             VALIDATION - Lesson 9
+             Jakarta Bean Validation plus Hibernate Validator.
+             ============================================================ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- ============================================================
+             PERSISTENCE - Lesson 8
+             Spring Data JPA over Hibernate; H2 as the lab database so the
+             VM needs nothing installed and every run starts from a known
+             state. Lesson 12 exercises the same code through the full test
+             pyramid, including a @SpringBootTest over a real socket.
+             ============================================================ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ============================================================
+             SECURITY - Lessons 13, 14
+             starter-security gives HTTP Basic and the filter chain;
+             oauth2-resource-server adds JWT validation.
+             ============================================================ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!-- ============================================================
+             SOAP INTEROP - Lessons 15, 16
+             Spring WS for the contract-first endpoint and the client.
+             wsdl4j is what DefaultWsdl11Definition uses to generate a WSDL
+             from the XSD at runtime.
+             ============================================================ -->
+
+        <!-- ============================================================
+             API CONTRACT - Lesson 11
+             springdoc generates the OpenAPI 3 document from the controllers
+             and serves Swagger UI.
+             ============================================================ -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${springdoc.version}</version>
+        </dependency>
+
+        <!-- ============================================================
+             PRODUCTION READINESS - Lessons 18, 19
+             Actuator for health/metrics/info; caching for Lesson 18.
+             ============================================================ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- ============================================================
+             TEST - Lesson 12 (and every lesson's regression safety net)
+             ============================================================ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!--
+            Spring Boot 4 split the test slices into per-technology modules, and
+            spring-boot-starter-test no longer carries the web one. Without this
+            dependency @WebMvcTest simply does not resolve - which is the first
+            thing a Boot 3 project hits when it upgrades, and it looks like a
+            corrupt repository rather than a deliberate split.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+                Builds the executable JAR (Lesson 1) and the OCI image via
+                Cloud Native Buildpacks (Lesson 20).
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
