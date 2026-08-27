@@ -1,0 +1,29 @@
+{
+  "courseId": "SD-504-WS",
+  "groupId": "com.skilldev.storefront",
+  "version": "1.0",
+  "javaVersion": "25",
+  "runtimeApplicationName": "storefront-api",
+  "labs": [
+    { "number": 1, "title": "Modern Java Service Landscape and Environment Verification", "artifactId": "storefront-api-lab-01", "jar": "storefront-api-lab-01-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "69dc78fb36e16f5b28d5b33fe66237de0a472ce14f35e7f4e500860d823a2467" },
+    { "number": 2, "title": "Spring Boot Core - Auto-configuration, Beans, Profiles and Configuration Properties", "artifactId": "storefront-api-lab-02", "jar": "storefront-api-lab-02-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "110bd517dc65fe7cc5d4402f37fd95b042105747f2eee83cfc010a707248bfb4" },
+    { "number": 3, "title": "The REST Architectural Style and Resource Modelling", "artifactId": "storefront-api-lab-03", "jar": "storefront-api-lab-03-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "757e9e4a772d6efa5f3b854761157ee65ebc2f4ed69c4f5f97b500b202794b7d" },
+    { "number": 4, "title": "The Product Resource with Spring Web MVC", "artifactId": "storefront-api-lab-04", "jar": "storefront-api-lab-04-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "13d9f2347404d4bdc91a1be989961b830386fdf76284d6d15905fc00c0e81e62" },
+    { "number": 5, "title": "JSON Representations with Jackson", "artifactId": "storefront-api-lab-05", "jar": "storefront-api-lab-05-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "63bfcb009a4961a61ef1cc38ceb88f45d575f4900e19dca2dc5b8a5a290ebb9c" },
+    { "number": 6, "title": "Content Negotiation and Multiple Representations", "artifactId": "storefront-api-lab-06", "jar": "storefront-api-lab-06-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "518614faa8749760ed30c8074cc2dd2efb137ab33f9b48b604c2f8a3a8befc91" },
+    { "number": 7, "title": "Creating Orders - POST, 201 Created, Location URIs and Idempotency", "artifactId": "storefront-api-lab-07", "jar": "storefront-api-lab-07-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "290c5f5afe7e6dcff29110cc7d012a550608fe0842733e58234062e83c1c935b" },
+    { "number": 8, "title": "Persistence with Spring Data JPA", "artifactId": "storefront-api-lab-08", "jar": "storefront-api-lab-08-1.0.jar", "reusesPreviousSource": true, "sourceReadmeSha256": "b5fb9ff4e0bbccf42bc3e1f51b4a386ced32cd820d7d40e570a7d2133e4145ab" },
+    { "number": 9, "title": "Request Binding and Bean Validation", "artifactId": "storefront-api-lab-09", "jar": "storefront-api-lab-09-1.0.jar", "reusesPreviousSource": true, "sourceReadmeSha256": "b84da58b471a53ec0c0626de136dca0419f6e59badcf7ef05fcd0dac74cdc830" },
+    { "number": 10, "title": "Error Handling and RFC 9457 Problem Details", "artifactId": "storefront-api-lab-10", "jar": "storefront-api-lab-10-1.0.jar", "reusesPreviousSource": true, "sourceReadmeSha256": "4f075cfcee257bee0c2fb9d0e0a9117a891abc5f1ec1d259a62d4f097a537469" },
+    { "number": 11, "title": "The API Contract - OpenAPI, Documentation and Versioning", "artifactId": "storefront-api-lab-11", "jar": "storefront-api-lab-11-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "f575cea2eb9ab0b01140b16b7371c3f618ecf8ea17040a2ff2a418c2ada38660" },
+    { "number": 12, "title": "Testing REST APIs", "artifactId": "storefront-api-lab-12", "jar": "storefront-api-lab-12-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "75a0c0160b6c100f65427d236c14b91429236f0c3bb44f965e6cea74c979e228" },
+    { "number": 13, "title": "Securing the API I - Spring Security Fundamentals", "artifactId": "storefront-api-lab-13", "jar": "storefront-api-lab-13-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "bd31237643d6d28f4330b777a788266bdd96d8fb8f2081a8c8c6c67f3612a847" },
+    { "number": 14, "title": "Securing the API II - OAuth2 and JWT, Method Security, TLS and CORS", "artifactId": "storefront-api-lab-14", "jar": "storefront-api-lab-14-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "69b993ac4159920a69744a12c960bec4cb78ed981a12db6e6baf8db2242e5e81" },
+    { "number": 15, "title": "XML Schema, WSDL, and SOAP Message Styles", "artifactId": "storefront-api-lab-15", "jar": "storefront-api-lab-15-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "39943f4e31cadce9e8f2d0e64233b93593cefeede4850b2946a0010562976140" },
+    { "number": 16, "title": "SOAP Interoperability from Spring Boot - Exposing and Consuming", "artifactId": "storefront-api-lab-16", "jar": "storefront-api-lab-16-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "8e863c8d0378f5f3cd381f64542ae6b3e235a8e2e9f0e706c9acad20716fe270" },
+    { "number": 17, "title": "Consuming REST APIs - RestClient, WebClient and HTTP Interfaces", "artifactId": "storefront-api-lab-17", "jar": "storefront-api-lab-17-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "3d0065a62b88524d2e6100dd19c34e12dea8e19aca7661309dca74688b0601e5" },
+    { "number": 18, "title": "Resilience and Performance", "artifactId": "storefront-api-lab-18", "jar": "storefront-api-lab-18-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "b880574637e7fd09d57eba2780206a1210841ff2129c856e5c43b24da85417ce" },
+    { "number": 19, "title": "Observability and Production Readiness", "artifactId": "storefront-api-lab-19", "jar": "storefront-api-lab-19-1.0.jar", "reusesPreviousSource": true, "sourceReadmeSha256": "bf5ed94f3baaa59b566ad608c280d2e92bd4562bdd27f6ee028136026692030f" },
+    { "number": 20, "title": "Packaging, Deployment, and Capstone", "artifactId": "storefront-api-lab-20", "jar": "storefront-api-lab-20-1.0.jar", "reusesPreviousSource": false, "sourceReadmeSha256": "05d8648d945b333bcdf64872ecc018b3af474de3b399a1b8b0b318774eee5138" }
+  ]
+}

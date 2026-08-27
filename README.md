@@ -23,32 +23,40 @@ mvn -v          # expect 3.9.x, same JDK
 
 | Lab | Lesson | Topic |
 |-----|--------|-------|
-| [lab1](lab1/) | 1 | Project bootstrap — Spring Boot app skeleton, embedded Tomcat, health indicator |
-| [lab2](lab2/) | 2 | Auto-configuration — `@ConfigurationProperties`, profiles, multi-layer architecture skeleton |
-| [lab3](lab3/) | 3 | First REST endpoint — `GET /products`, DTOs, JSON serialization, resource-modelling worksheets |
-| [lab4](lab4/) | 4 | Error handling — `@ControllerAdvice`, RFC 9457 problem details, `GlobalExceptionHandler` |
-| [lab5](lab5/) | 5 | Persistence bootstrap — H2 in-memory database, `data.sql` seed data, DataSource auto-configuration |
-| [lab6](lab6/) | 6 | Content negotiation — XML and CSV representations, custom `HttpMessageConverter` |
-| [lab7](lab7/) | 7 | Orders endpoint — `POST /orders`, `GET /orders/{id}`, `OrderController` |
-| [lab8](lab8/) | 8 | JPA entities & repositories — `@Entity`, `@ManyToOne`, Spring Data JPA |
-| [lab9](lab9/) | 9 | Bean Validation — custom `@ValidSku` annotation with `ConstraintValidator` |
-| [lab10](lab10/) | 10 | Idempotency — `Idempotency-Key` header, safe `POST /orders` retries |
-| [lab11](lab11/) | 11 | OpenAPI contract — `springdoc-openapi`, Swagger UI, `@Operation` annotations |
-| [lab12](lab12/) | 12 | Testing pyramid — unit tests, `@WebMvcTest` slices, `@SpringBootTest` integration tests |
-| [lab13](lab13/) | 13 | HTTP Basic security — `SecurityConfig`, Spring Security filter chain, role-based access |
-| [lab14](lab14/) | 14 | JWT / OAuth2 — resource server, `JwtSecurityConfig`, `POST /token` |
-| [lab15](lab15/) | 15 | SOAP contract-first — XSD schema, WSDL generation, `SoapConfig` |
-| [lab16](lab16/) | 16 | SOAP endpoint & client — `ProductCatalogEndpoint`, `ProductCatalogSoapClient` |
-| [lab17](lab17/) | 17 | HTTP client — `RestClient`, declarative HTTP interface, `ResilientCatalogClient` |
-| [lab18](lab18/) | 18 | Scalability — virtual threads, response caching, paged `GET /products/paged` |
-| [lab19](lab19/) | 19 | Production readiness — Actuator health / metrics / info, custom health indicator |
-| [lab20](lab20/) | 20 | Containerization — OCI image via Cloud Native Buildpacks (`spring-boot:build-image`) |
+| [lab1](lab1/) | 1 | Modern Java Service Landscape and Environment Verification |
+| [lab2](lab2/) | 2 | Spring Boot Core - Auto-configuration, Beans, Profiles and Configuration Properties |
+| [lab3](lab3/) | 3 | The REST Architectural Style and Resource Modelling |
+| [lab4](lab4/) | 4 | The Product Resource with Spring Web MVC |
+| [lab5](lab5/) | 5 | JSON Representations with Jackson |
+| [lab6](lab6/) | 6 | Content Negotiation and Multiple Representations |
+| [lab7](lab7/) | 7 | Creating Orders - POST, 201 Created, Location URIs and Idempotency |
+| [lab8](lab8/) | 8 | Persistence with Spring Data JPA |
+| [lab9](lab9/) | 9 | Request Binding and Bean Validation |
+| [lab10](lab10/) | 10 | Error Handling and RFC 9457 Problem Details |
+| [lab11](lab11/) | 11 | The API Contract - OpenAPI, Documentation and Versioning |
+| [lab12](lab12/) | 12 | Testing REST APIs |
+| [lab13](lab13/) | 13 | Securing the API I - Spring Security Fundamentals |
+| [lab14](lab14/) | 14 | Securing the API II - OAuth2 and JWT, Method Security, TLS and CORS |
+| [lab15](lab15/) | 15 | XML Schema, WSDL, and SOAP Message Styles |
+| [lab16](lab16/) | 16 | SOAP Interoperability from Spring Boot - Exposing and Consuming |
+| [lab17](lab17/) | 17 | Consuming REST APIs - RestClient, WebClient and HTTP Interfaces |
+| [lab18](lab18/) | 18 | Resilience and Performance |
+| [lab19](lab19/) | 19 | Observability and Production Readiness |
+| [lab20](lab20/) | 20 | Packaging, Deployment, and Capstone |
 
 ## Running any lab
 
 ```bash
 cd labN
 mvn spring-boot:run
+```
+
+Each lab also packages to a uniquely named executable JAR. For example:
+
+```bash
+cd lab8
+mvn clean package
+java -jar target/storefront-api-lab-08-1.0.jar
 ```
 
 Then:

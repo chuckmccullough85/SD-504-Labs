@@ -20,11 +20,11 @@
     </parent>
 
     <groupId>com.skilldev.storefront</groupId>
-    <artifactId>storefront-api</artifactId>
+    <artifactId>storefront-api-lab-10</artifactId>
     <version>1.0</version>
     <packaging>jar</packaging>
 
-    <name>Storefront API (SD-504-WS Lab)</name>
+    <name>Storefront API - SD-504-WS Lab 10: Error Handling and RFC 9457 Problem Details</name>
     <description>
         Lab project for Skill Developers course SD-504-WS,
         Programming Java REST and SOAP Web Services with Spring Boot.
